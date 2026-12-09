@@ -67,6 +67,58 @@
       border: 1px solid rgba(251, 113, 133, 0.35);
     }
 
+    /* Flamingo Academy social links */
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin: 1.25rem auto 0;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-width: 116px;
+      padding: 0.65rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .social-link:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .social-link svg {
+      width: 19px;
+      height: 19px;
+      flex: 0 0 19px;
+      fill: currentColor;
+    }
+
+    @media (max-width: 480px) {
+      .social-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 340px;
+        gap: 0.55rem;
+      }
+
+      .social-link {
+        min-width: 0;
+        padding: 0.65rem 0.5rem;
+      }
+    }
+
     /* Main Container */
     .container {
       max-width: 980px;
@@ -346,6 +398,24 @@
   <header>
     <h1><span>FLAMINGO</span> ACADEMY</h1>
     <div class="subheading">Follow us @flamingoacademy.in &nbsp;|&nbsp; Subscribe us @flamingo.academy</div>
+    <nav class="social-links" aria-label="Flamingo Academy links">
+      <a class="social-link" href="https://www.instagram.com/flamingoacademy.in?igsh=MTJiZHZ1YzVwcmdyYw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Visit Instagram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2.2A2.8 2.8 0 0 0 4.2 7v10A2.8 2.8 0 0 0 7 19.8h10a2.8 2.8 0 0 0 2.8-2.8V7A2.8 2.8 0 0 0 17 4.2H7zm5 2.3a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6zm5.8-3.1a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg>
+        <span>Instagram</span>
+      </a>
+      <a class="social-link" href="https://youtube.com/@flamingo.academy?si=iSIo7IHjex9uy7uQ" target="_blank" rel="noopener noreferrer" aria-label="Visit YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+        <span>YouTube</span>
+      </a>
+      <a class="social-link" href="https://t.me/flamingoacademy" target="_blank" rel="noopener noreferrer" aria-label="Join Telegram">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 4.2 18.5 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6 13.7l-4.9-1.5c-1.1-.3-1.1-1 .2-1.5L20.5 3.4c.9-.3 1.7.2 1.3.8z"/></svg>
+        <span>Telegram</span>
+      </a>
+      <a class="social-link" href="https://mintlink.in/c/mazhabkhatri/storefront-c5dd93e7" target="_blank" rel="noopener noreferrer" aria-label="Visit Shop">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.2 11.1A2.4 2.4 0 0 0 9.6 16h8.8a2.4 2.4 0 0 0 2.3-1.8L22 8H6.1l-.4-2H3V3zm6.5 14.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+        <span>Shop</span>
+      </a>
+    </nav>
   </header>
 
   <main class="container">
