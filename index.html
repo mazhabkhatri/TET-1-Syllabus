@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLAMINGO ACADEMY - TET-I 2027 Detailed Syllabus</title>
+  <style>
+    :root {
+      --primary: #e11d48;
+      --primary-dark: #be123c;
+      --primary-light: #fff1f2;
+      --secondary: #1e293b;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --accent-blue: #0284c7;
+      --accent-green: #059669;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Gujarati", "Shruti", Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* Header Banner */
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 2.5rem 1.25rem 2.25rem;
+      border-bottom: 5px solid var(--primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    header h1 {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 span {
+      color: #fb7185;
+    }
+
+    .subheading {
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+      color: #fda4af;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      background: rgba(255, 255, 255, 0.08);
+      display: inline-block;
+      padding: 0.4rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 113, 133, 0.35);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 980px;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+    }
+
+    /* Exam Summary Card */
+    .exam-intro {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .exam-intro h2 {
+      font-size: 1.4rem;
+      color: var(--secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .exam-intro p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 1rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .stat-box {
+      background: var(--primary-light);
+      border: 1px solid #fecdd3;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      text-align: center;
+    }
+
+    .stat-box .label {
+      font-size: 0.82rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .stat-box .value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--secondary);
+      margin-top: 0.15rem;
+    }
+
+    /* Filter & Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      background: var(--bg-card);
+      padding: 0.9rem 1.1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: var(--secondary);
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: #e2e8f0;
+    }
+
+    button.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .print-btn {
+      background: var(--secondary);
+      color: #ffffff;
+      border-color: var(--secondary);
+    }
+
+    .print-btn:hover {
+      background: #334155;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 0.45rem;
+      color: var(--secondary);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-green);
+      transition: width 0.25s ease;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-header {
+      background: #f1f5f9;
+      padding: 1.1rem 1.4rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .badge {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .section-body {
+      padding: 1.25rem 1.4rem;
+    }
+
+    .subsection {
+      margin-bottom: 1.35rem;
+    }
+
+    .subsection:last-child {
+      margin-bottom: 0;
+    }
+
+    .subsection-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 0.5rem 0.85rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+      border-left: 4px solid var(--primary);
+    }
+
+    .nested-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin: 0.85rem 0 0.5rem 0.25rem;
+    }
+
+    ul.topic-list {
+      list-style: none;
+      padding-left: 0.2rem;
+    }
+
+    ul.topic-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.42rem 0.5rem;
+      border-bottom: 1px dashed #f1f5f9;
+      font-size: 0.98rem;
+    }
+
+    ul.topic-list li:last-child {
+      border-bottom: none;
+    }
+
+    ul.topic-list li input[type="checkbox"] {
+      margin-top: 0.32rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    ul.topic-list li label {
+      cursor: pointer;
+      flex: 1;
+    }
+
+    ul.topic-list li input[type="checkbox"]:checked + label {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.75rem 1rem;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      border-top: 4px solid var(--primary);
+    }
+
+    footer strong {
+      color: #ffffff;
+    }
+
+    @media print {
+      .controls, .progress-wrap {
+        display: none;
+      }
+      body {
+        background: #ffffff;
+      }
+      .section-card {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1><span>FLAMINGO</span> ACADEMY</h1>
+    <div class="subheading">Follow us @flamingoacademy.in &nbsp;|&nbsp; Subscribe us @flamingo.academy</div>
+  </header>
+
+  <main class="container">
+    <section class="exam-intro">
+      <h2>શિક્ષક યોગ્યતા કસોટી-I (TET-I) - ૨૦૨૭ : સંપૂર્ણ અભ્યાસક્રમ</h2>
+      <p>રાજ્ય પરીક્ષા બોર્ડ, ગુજરાત રાજ્ય, ગાંધીનગર (સુધારા ઠરાવ ક્રમાંક: પીઆરઇ/૧૧૧૧/૭૧૧/ક તા.૦૮/૧૦/૨૦૨૫ મુજબ)</p>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="label">કુલ વિભાગો</div>
+          <div class="value">૫ વિભાગો</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">કુલ પ્રશ્નો</div>
+          <div class="value">૧૫૦ પ્રશ્નો (MCQ)</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">કુલ ગુણ</div>
+          <div class="value">૧૫૦ ગુણ</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">સમયગાળો</div>
+          <div class="value">૧૨૦ મિનિટ</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">નકારાત્મક મૂલ્યાંકન</div>
+          <div class="value">નથી (No Negative)</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="progress-wrap">
+      <div class="progress-header">
+        <span>તમારી તૈયારીની પ્રગતિ (Study Checklist Progress)</span>
+        <span id="progress-text">0 / 0 મુદ્દા પૂર્ણ (0%)</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="filter-buttons">
+        <button class="active" onclick="filterSection('all', this)">બધા વિભાગો (૧૫૦ ગુણ)</button>
+        <button onclick="filterSection('sec1', this)">વિભાગ - ૧ (બાળ વિકાસ)</button>
+        <button onclick="filterSection('sec2', this)">વિભાગ - ૨ (ગુજરાતી)</button>
+        <button onclick="filterSection('sec3', this)">વિભાગ - ૩ (અંગ્રેજી)</button>
+        <button onclick="filterSection('sec4', this)">વિભાગ - ૪ (ગણિત)</button>
+        <button onclick="filterSection('sec5', this)">વિભાગ - ૫ (પર્યાવરણ & GK)</button>
+      </div>
+      <button class="print-btn" onclick="window.print()">પ્રિન્ટ / PDF સેવ કરો</button>
+    </div>
+
+    <!-- SECTION 1 -->
+    <article class="section-card" id="sec1">
+      <div class="section-header">
+        <div class="section-title">વિભાગ - ૧ : બાળ વિકાસ અને શૈક્ષણિક શાસ્ત્ર</div>
+        <span class="badge">૩૦ ગુણ | ૩૦ પ્રશ્નો</span>
+      </div>
+      <div class="section-body">
+        <div class="subsection">
+          <div class="subsection-title">(A) બાળ વિકાસ (૧૫ ગુણ) (૧૫ પ્રશ્નો)</div>
+          <ul class="topic-list">
+            <li><input type="checkbox" id="t1"><label for="t1">વિકાસની સંકલ્પના અને અધ્યયન સાથેનો સંબંધ</label></li>
+            <li><input type="checkbox" id="t2"><label for="t2">બાળ વિકાસના લક્ષણો અને સિદ્ધાંતો</label></li>
+            <li><input type="checkbox" id="t3"><label for="t3">વિકાસને અસર કરતા પરિબળો</label></li>
+            <li><input type="checkbox" id="t4"><label for="t4">વારસો અને વાતાવરણ</label></li>
+            <li><input type="checkbox" id="t5"><label for="t5">સામાજિકતાનો વિકાસ અને તેને અસર કરતા પરિબળો</label></li>
+            <li><input type="checkbox" id="t6"><label for="t6">સામાજિકીકરણ પ્રક્રિયાઓ: સામાજિક જગત અને બાળક (વાલી, શિક્ષક, સહપાઠી)</label></li>
+            <li><input type="checkbox" id="t7"><label for="t7">એરિક્સન, મોન્ટેસરી, ફ્રોબેલ, કોહલબર્ગ સિદ્ધાંત અને શૈક્ષણિક ફલિતાર્થ</label></li>
+            <li><input type="checkbox" id="t8"><label for="t8">બાળ કેન્દ્રી અને પ્રગતિશીલ શિક્ષણની સંકલ્પના</label></li>
+            <li><input type="checkbox" id="t9"><label for="t9">બુદ્ધિની સંકલ્પના અંગેનો સમિક્ષાત્મક દૃષ્ટિકોણ</label></li>
+            <li><input type="checkbox" id="t10"><label for="t10">બહુ આયામી બુદ્ધિ</label></li>
+            <li><input type="checkbox" id="t11"><label for="t11">બાળકોમાં વિકાસ-ભાષા અને વિચાર</label></li>
+            <li><input type="checkbox" id="t12"><label for="t12">લિંગ/જાતિ (Gender): સામાજિક બંધારણ, લિંગભેદ, જાતિગત/લિંગ ભૂમિકાઓ, શિક્ષણના સંદર્ભમાં જાતિયતાની અસર</label></li>
+            <li><input type="checkbox" id="t13"><label for="t13">અધ્યેતાઓમાં વ્યક્તિગત ભિન્નતા, ભાષા, જાતિ, લિંગ, સમુદાય, ધર્મ વગેરે આધારિત ભિન્નતાઓની સમજ</label></li>
+            <li><input type="checkbox" id="t14"><label for="t14">અધ્યયનનું મૂલ્યાંકન અને અધ્યયન માટેના મૂલ્યાંકન વચ્ચેનો તફાવત; શાળાકીય મૂલ્યાંકન; સતત અને સર્વગ્રાહી મૂલ્યાંકન (CCE)</label></li>
+            <li><input type="checkbox" id="t15"><label for="t15">દૃષ્ટિકોણ અને પ્રયાસો</label></li>
+            <li><input type="checkbox" id="t16"><label for="t16">વર્ગખંડમાં અધ્યેતાઓની વર્ગખંડ તત્પરતા, અધ્યયન અને વિવેચનાત્મક ચિંતનના વિકાસ અને અધ્યેતાની અધ્યયન સિદ્ધિના મૂલ્યાંકન માટે યોગ્ય પ્રશ્નોની રચના</label></li>
+          </ul>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">(B) સમાવેશી શિક્ષણ અને વિશિષ્ટ જરૂરીયાત ધરાવતા બાળકો અંગે સમજ (૦૫ ગુણ) (૦૫ પ્રશ્નો)</div>
+          <ul class="topic-list">
+            <li><input type="checkbox" id="t17"><label for="t17">વિવિધ પરિવેશ ધરાવતા અધ્યેતાઓને સમાવવા - જેમાં આર્થિક-સામાજિક રીતે પછાત, વંચિત બાળકોનું સમાવેશન</label></li>
+            <li><input type="checkbox" id="t18"><label for="t18">અધ્યયન અક્ષમતા (Learning Disability) ધરાવતા બાળકો, વિવિધ દિવ્યાંગતા ધરાવતા બાળકો</label></li>
+          </ul>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">(C) અધ્યયન અને શૈક્ષણિક શાસ્ત્ર (૧૦ ગુણ) (૧૦ પ્રશ્નો)</div>
+          <ul class="topic-list">
+            <li><input type="checkbox" id="t19"><label for="t19">બાળકો કેવી રીતે વિચારે છે અને શીખે છે; શાળાકીય પ્રદર્શનમાં તેઓ કેમ અને કેવી રીતે નિષ્ફળ જાય છે તેના કારણો</label></li>
+            <li><input type="checkbox" id="t20"><label for="t20">અધ્યયન-અધ્યાપનની પાયાની પ્રક્રિયાઓ; બાળકોની અધ્યયન વ્યૂહરચનાઓ; સામાજિક પ્રવૃત્તિ તરીકે અધ્યયન; અધ્યયનનો સામાજિક પરિપ્રેક્ષ્ય</label></li>
+            <li><input type="checkbox" id="t21"><label for="t21">બાળક સમસ્યા ઉકેલનાર અને વૈજ્ઞાનિક શોધક તરીકે</label></li>
+            <li><input type="checkbox" id="t22"><label for="t22">બાળકોમાં અધ્યયન માટેની વૈકલ્પિક સંકલ્પના; અધ્યયન પ્રક્રિયામાં બાળકોથી થતી ભૂલોની મહત્વના સોપાન તરીકે સમજ</label></li>
+            <li><input type="checkbox" id="t23"><label for="t23">જ્ઞાન/બોધ (Cognition) અને સંવેગો (Emotions)</label></li>
+            <li><input type="checkbox" id="t24"><label for="t24">પ્રેરણા અને અધ્યયન</label></li>
+            <li><input type="checkbox" id="t25"><label for="t25">અધ્યયનને અસર કરતા વ્યક્તિગત અને પર્યાવરણીય પરિબળો</label></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 2 -->
+    <article class="section-card" id="sec2">
+      <div class="section-header">
+        <div class="section-title">વિભાગ - ૨ : ગુજરાતી ભાષા (Language I)</div>
+        <span class="badge">૩૦ ગુણ | ૩૦ પ્રશ્નો</span>
+      </div>
+      <div class="section-body">
+        <div class="subsection">
+          <div class="subsection-title">(A) ભાષા અર્થગ્રહણ (Language Comprehension) (૧૫ ગુણ) (૧૫ પ્રશ્નો)</div>
+          <ul class="topic-list">
+            <li><input type="checkbox" id="t26"><label for="t26">ભાષાના પેપરમાં દરેક વિષયના વિષય વસ્તુમાં ભાષા સજ્જતા, સંભાષણ અને વિદ્યાર્થી સાથેના વર્ગ વ્યવહાર તેમજ આંતર ક્રિયાને લગતી સજ્જતાનું મૂલ્યાંકન કરતા, તેમજ ભાષાના મૂળભૂત તત્વો, પ્રત્યાયન અને સાર અર્થગ્રહણની ક્ષમતાનું મૂલ્યાંકન કરતા પ્રશ્નો</label></li>
+            <li><input type="checkbox" id="t27"><label for="t27">અપરિચિત પાઠો વાંચવા – બે પાઠ (એક ગદ્ય અથવા નાટક અને એક કાવ્ય)</label></li>
+            <li><input type="checkbox" id="t28"><label for="t28">પ્રશ્નો: સમજૂતી, અનુમાન, વ્યાકરણ અને વાક્કુશળતા (ગદ્યખંડ સાહિત્યિક, વૈજ્ઞાનિક, વર્ણનાત્મક અથવા વિવેચનાત્મક હોઈ શકે)</label></li>
+            <li><input type="checkbox" id="t29"><label for="t29">શ્રવણ અને કથન: ભાષા શિક્ષણમાં મહત્વ</label></li>
+            <li><input type="checkbox" id="t30"><label for="t30">આ કસોટીમાં ધોરણ ૧ થી ૫ ના ગુજરાતી ભાષા વિષયના અભ્યાસક્રમ આધારિત પ્રશ્નો, પરંતુ તેનું કઠિનતા મૂલ્ય અને સંબંધ માધ્યમિક શિક્ષણ (ધોરણ–૧૦) સુધીનો રહેશે</label></li>
+          </ul>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">(B) ભાષા વિકાસની શૈક્ષણિક પદ્ધતિ (૧૫ ગુણ) (૧૫ પ્રશ્નો)</div>
+          <ul class="topic-list">
+            <li><input type="checkbox" id="t31"><label for="t31">અધ્યયન અને ભાષા (Learning and Acquisition) ભાષા સંપ્રાપ્તિ</label></li>
+            <li><input type="checkbox" id="t32"><label for="t32">ભાષા શિક્ષણના સિદ્ધાંતો</label></li>
+            <li><input type="checkbox" id="t33"><label for="t33">ભાષા શીખવામાં વ્યાકરણની ભૂમિકા અંગેની સમીક્ષાત્મક દૃષ્ટિ – વિચારોને મૌખિક અને લખાણ સ્વરૂપે વ્યક્ત કરવા</label></li>
+            <li><input type="checkbox" id="t34"><label for="t34">વર્ગખંડમાં ભાષા શીખવવાના પડકારો; ભાષાકીય મુશ્કેલીઓ, ભૂલો અને વિકારો</label></li>
+            <li><input type="checkbox" id="t35"><label for="t35">ભાષાકૌશલ્યો (Language Skills)</label></li>
+            <li><input type="checkbox" id="t36"><label for="t36">ભાષા અર્થગ્રહણ અને પ્રવિણ્યનું મૂલ્યાંકન: શ્રવણ, કથન, વાંચન, લેખન</label></li>
+            <li><input type="checkbox" id="t37"><label for="t37">અધ્યયન-અધ્યાપન સામગ્રી: પાઠ્યપુસ્તક, મલ્ટી-મીડિયા સામગ્રી, વર્ગખંડના બહુભાષી સ્રોતો</label></li>
+            <li><input type="checkbox" id="t38"><label for="t38">ઉપચારાત્મક શિક્ષણ (Remedial Teaching)</label></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 3 -->
+    <article class="section-card" id="sec3">
+      <div class="section-header">
+        <div class="section-title">વિભાગ - ૩ : અંગ્રેજી ભાષા (Language II)</div>
+        <span class="badge">૩૦ ગુણ | ૩૦ પ્રશ્નો</span>
+      </div>
+      <div class="section-body">
+        <div class="subsection">
+          <div class="subsection-title">(A) ભાષા અર્થગ્રહણ (Language Comprehension) (૧૫ ગુણ) (૧૫ પ્રશ્નો)</div>
+          <ul class="topic-list">
+            <li><input type="checkbox" id="t39"><label for="t39">ભાષાના પેપરમાં દરેક વિષયના વિષય વસ્તુમાં ભાષા સજ્જતા, સંભાષણ અને વિદ્યાર્થી સાથેના વર્ગ વ્યવહાર તેમજ આંતર ક્રિયાને લગતી સજ્જતાનું મૂલ્યાંકન કરતા તેમજ ભાષાના મૂળભૂત તત્વો, પ્રત્યાયન અને સાર અર્થગ્રહણની ક્ષમતાનું મૂલ્યાંકન કરતા પ્રશ્નો</label></li>
+            <li><input type="checkbox" id="t40"><label for="t40">અપરિચિત પાઠો વાંચવા – બે પાઠ (એક ગદ્ય અથવા નાટક અને એક કાવ્ય)</label></li>
+            <li><input type="checkbox" id="t41"><label for="t41">પ્રશ્નો: સમજૂતી, અનુમાન, વ્યાકરણ અને વાક્કુશળતા (ગદ્યખંડ સાહિત્યિક, વૈજ્ઞાનિક, વર્ણનાત્મક અથવા વિવેચનાત્મક હોઈ શકે)</label></li>
+            <li><input type="checkbox" id="t42"><label for="t42">શ્રવણ અને કથન: ભાષા શિક્ષણમાં મહત્વ</label></li>
+            <li><input type="checkbox" id="t43"><label for="t43">આ કસોટીમાં ધોરણ ૧ થી ૫ ના અંગ્રેજી ભાષા વિષયના અભ્યાસક્રમ આધારિત પ્રશ્નો, પરંતુ તેનું કઠિનતા મૂલ્ય અને સંબંધ માધ્યમિક શિક્ષણ (ધોરણ–૧૦) સુધીનો રહેશે</label></li>
+          </ul>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">(B) ભાષા વિકાસની શૈક્ષણિક પદ્ધતિ (૧૫ ગુણ) (૧૫ પ્રશ્નો)</div>
+          <ul class="topic-list">
+            <li><input type="checkbox" id="t44"><label for="t44">અધ્યયન અને ભાષા (Learning and Acquisition) ભાષા સંપ્રાપ્તિ</label></li>
+            <li><input type="checkbox" id="t45"><label for="t45">ભાષા શિક્ષણના સિદ્ધાંતો</label></li>
+            <li><input type="checkbox" id="t46"><label for="t46">ભાષા શીખવામાં વ્યાકરણની ભૂમિકા અંગેની સમીક્ષાત્મક દૃષ્ટિ – વિચારોને મૌખિક અને લખાણ સ્વરૂપે વ્યક્ત કરવા</label></li>
+            <li><input type="checkbox" id="t47"><label for="t47">વર્ગખંડમાં ભાષા શીખવવાના પડકારો; ભાષાકીય મુશ્કેલીઓ, ભૂલો અને વિકારો</label></li>
+            <li><input type="checkbox" id="t48"><label for="t48">ભાષાકૌશલ્યો (Language Skills)</label></li>
+            <li><input type="checkbox" id="t49"><label for="t49">ભાષા અર્થગ્રહણ અને પ્રવિણ્યનું મૂલ્યાંકન: શ્રવણ, કથન, વાંચન, લેખન</label></li>
+            <li><input type="checkbox" id="t50"><label for="t50">અધ્યયન-અધ્યાપન સામગ્રી: પાઠ્યપુસ્તક, મલ્ટી-મીડિયા સામગ્રી, વર્ગખંડના બહુભાષી સ્રોતો</label></li>
+            <li><input type="checkbox" id="t51"><label for="t51">ઉપચારાત્મક શિક્ષણ (Remedial Teaching)</label></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 4 -->
+    <article class="section-card" id="sec4">
+      <div class="section-header">
+        <div class="section-title">વિભાગ - ૪ : ગણિત</div>
+        <span class="badge">૩૦ ગુણ | ૩૦ પ્રશ્નો</span>
+      </div>
+      <div class="section-body">
+        <div class="subsection">
+          <div class="subsection-title">(A) વિષયવસ્તુ (૧૫ ગુણ) (૧૫ પ્રશ્નો)</div>
+          <ul class="topic-list">
+            <li><input type="checkbox" id="t52"><label for="t52">ગણિત વિષયમાં સંકલ્પના સ્પષ્ટીકરણની બાબતો અને સમસ્યા ઉકેલ સંબંધિત ક્ષમતા આધારિત પ્રશ્નો</label></li>
+            <li><input type="checkbox" id="t53"><label for="t53">આ કસોટીમાં ધોરણ ૧ થી ૫ ના ગણિત વિષયના અભ્યાસક્રમ આધારિત પ્રશ્નો, પરંતુ તેનું કઠિનતા મૂલ્ય અને સંબંધ માધ્યમિક શિક્ષણ (ધોરણ–૧૦) સુધીનો રહેશે</label></li>
+          </ul>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">(B) પદ્ધતિ શાસ્ત્ર (૧૫ ગુણ) (૧૫ પ્રશ્નો)</div>
+          <ul class="topic-list">
+            <li><input type="checkbox" id="t54"><label for="t54">ગણિતનું સ્વરૂપ / તર્કશક્તિ; બાળકોની વિચારવાની તથા તર્ક કરવાની તરાહ, અર્થ અને શીખવા માટે અપનાવતી વ્યૂહરચનાઓ</label></li>
+            <li><input type="checkbox" id="t55"><label for="t55">અભ્યાસક્રમમાં ગણિતનું સ્થાન</label></li>
+            <li><input type="checkbox" id="t56"><label for="t56">ગણિત શિક્ષણની પદ્ધતિઓ/પ્રયુક્તિઓ</label></li>
+            <li><input type="checkbox" id="t57"><label for="t57">વર્ગખંડ પ્રત્યાયનમાં ભાષાની ભૂમિકા</label></li>
+            <li><input type="checkbox" id="t58"><label for="t58">ઔપચારિક અને અનૌપચારિક મૂલ્યાંકન</label></li>
+            <li><input type="checkbox" id="t59"><label for="t59">ગણિત અધ્યાપન સમસ્યાઓ</label></li>
+            <li><input type="checkbox" id="t60"><label for="t60">ગણિતમાંથી થતી ભૂલો અને તેના નિવારણના ઉપાયો</label></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 5 -->
+    <article class="section-card" id="sec5">
+      <div class="section-header">
+        <div class="section-title">વિભાગ - ૫ : પર્યાવરણ, સામાન્ય જ્ઞાન, શિક્ષણના વર્તમાન પ્રવાહો</div>
+        <span class="badge">૩૦ ગુણ | ૩૦ પ્રશ્નો</span>
+      </div>
+      <div class="section-body">
+        <div class="subsection">
+          <div class="subsection-title">(A) પર્યાવરણ વિષય અને પદ્ધતિ શાસ્ત્ર (૨૦ ગુણ) (૨૦ પ્રશ્નો)</div>
+          <p style="font-size: 0.94rem; color: var(--text-muted); margin-bottom: 0.6rem;">
+            ધોરણ ૧ થી ૫ ના અભ્યાસક્રમ આધારિત પ્રશ્નો જેનું કઠિનતા મૂલ્ય માધ્યમિક શિક્ષણ (ધોરણ-૧૦) સુધીનો રહેશે.
+          </p>
+
+          <div class="nested-title">(1) વિષયવસ્તુ (૧૦ ગુણ) (૧૦ પ્રશ્નો)</div>
+          <ul class="topic-list">
+            <li><input type="checkbox" id="t61"><label for="t61">પર્યાવરણ વિષયનો ધોરણ ૧ થી ૫ ના અભ્યાસક્રમ આધારિત પ્રશ્નો</label></li>
+          </ul>
+
+          <div class="nested-title">(2) પદ્ધતિ શાસ્ત્ર (૧૦ ગુણ) (૧૦ પ્રશ્નો)</div>
+          <ul class="topic-list">
+            <li><input type="checkbox" id="t62"><label for="t62">પર્યાવરણ (EVS) ની સંકલ્પના અને વ્યાપ</label></li>
+            <li><input type="checkbox" id="t63"><label for="t63">પર્યાવરણ મહત્વ</label></li>
+            <li><input type="checkbox" id="t64"><label for="t64">પર્યાવરણ અને પર્યાવરણ શિક્ષણ વચ્ચેનો સંબંધ</label></li>
+            <li><input type="checkbox" id="t65"><label for="t65">અધ્યયનના સિદ્ધાંતો (Learning Principles)</label></li>
+            <li><input type="checkbox" id="t66"><label for="t66">વિજ્ઞાન અને સામાજિક વિજ્ઞાન સાથેનો વ્યાપ અને સંબંધ</label></li>
+            <li><input type="checkbox" id="t67"><label for="t67">સંકલ્પનાઓ રજૂ કરવાની પદ્ધતિઓ</label></li>
+            <li><input type="checkbox" id="t68"><label for="t68">પ્રવૃત્તિઓ (Activities)</label></li>
+            <li><input type="checkbox" id="t69"><label for="t69">પ્રયોગો / પ્રાયોગિક કાર્ય (Experimentation / Practical Work)</label></li>
+            <li><input type="checkbox" id="t70"><label for="t70">ચર્ચા (Discussion)</label></li>
+            <li><input type="checkbox" id="t71"><label for="t71">સતત અને સર્વગ્રાહી મૂલ્યાંકન (CCE)</label></li>
+            <li><input type="checkbox" id="t72"><label for="t72">શિક્ષણ સામગ્રી (Teaching Material / Aids)</label></li>
+            <li><input type="checkbox" id="t73"><label for="t73">અધ્યાપનની સમસ્યાઓ (Problems)</label></li>
+          </ul>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">(B) સામાન્ય જ્ઞાન અને તાર્કિક ક્ષમતા (૦૫ ગુણ) (૦૫ પ્રશ્નો)</div>
+          <ul class="topic-list">
+            <li><input type="checkbox" id="t74"><label for="t74">સામાન્ય જ્ઞાન, Reasoning Ability, Logical Ability, Teaching Aptitude, Data Interpretation જેવી બાબતો આધારિત પ્રશ્નો</label></li>
+          </ul>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">(C) શિક્ષણના વર્તમાન પ્રવાહ (૦૫ ગુણ) (૦૫ પ્રશ્નો)</div>
+          <ul class="topic-list">
+            <li><input type="checkbox" id="t75"><label for="t75">શિક્ષણના વર્તમાન પ્રવાહ આધારિત પ્રશ્નો</label></li>
+          </ul>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p><strong>FLAMINGO ACADEMY</strong> &mdash; Follow us @flamingoacademy.in &nbsp;|&nbsp; Subscribe us @flamingo.academy</p>
+    <p style="margin-top: 0.35rem; font-size: 0.84rem; color: #94a3b8;">આધાર: રાજ્ય પરીક્ષા બોર્ડ, ગુજરાત રાજ્ય (TET-I-2027 જાહેરનામું)</p>
+  </footer>
+
+  <script>
+    function filterSection(secId, btn) {
+      document.querySelectorAll('.filter-buttons button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cards = document.querySelectorAll('.section-card');
+      cards.forEach(card => {
+        if (secId === 'all' || card.id === secId) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    const progressText = document.getElementById('progress-text');
+    const progressFill = document.getElementById('progress-fill');
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+      const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+      progressText.textContent = `${checked} / ${total} મુદ્દા પૂર્ણ (${pct}%)`;
+      progressFill.style.width = `${pct}%`;
+
+      const state = {};
+      checkboxes.forEach(cb => { state[cb.id] = cb.checked; });
+      try {
+        localStorage.setItem('flamingo_tet1_checklist', JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('flamingo_tet1_checklist') || '{}');
+      checkboxes.forEach(cb => {
+        if (saved[cb.id]) cb.checked = true;
+      });
+    } catch (e) {}
+
+    checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+    updateProgress();
+  </script>
+</body>
+</html>
